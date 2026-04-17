@@ -1,1 +1,83 @@
-<p>profile works!</p>
+<div class="profile-container">
+  <p>Profile Information</p>
+  <mat-tab-group
+    [(selectedIndex)]="selectedIndex"
+    (selectedIndexChange)="onTabChange($event)"
+  >
+    <mat-tab label="Edit">
+      <form [formGroup]="form" class="form">
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" aria-label="name" />
+
+          <mat-error *ngIf="form.get('name')?.hasError('required')">
+            Name is required
+          </mat-error>
+          <mat-error *ngIf="form.get('name')?.hasError('minlength')">
+            Minimum 2 characters
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" aria-label="Email" />
+
+          <mat-error *ngIf="form.get('email')?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="form.get('email')?.hasError('email')">
+            Invalid email format
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Role</mat-label>
+          <mat-select formControlName="role" aria-label="Role">
+            <mat-option *ngFor="let role of roles" [value]="role">
+              {{ role }}
+            </mat-option>
+          </mat-select>
+
+          <mat-error *ngIf="form.get('role')?.hasError('required')">
+            Role is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-slide-toggle
+          formControlName="notification"
+          aria-label="Notifications toggle"
+        >
+          Notifications
+        </mat-slide-toggle>
+
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="save()"
+          [disabled]="form.invalid"
+          aria-label="Save profile"
+        >
+          Save Profile
+        </button>
+      </form>
+    </mat-tab>
+
+    <mat-tab label="Preview">
+      <mat-card class="preview">
+        <p>
+          <strong>Name:</strong>
+          {{ preview.name || "Your Name" }}
+        </p>
+        <p>
+          <strong>Email:</strong>
+          {{ preview.email || "your@email.com" }}
+        </p>
+        <p><strong>Role:</strong> {{ preview.role || "-" }}</p>
+        <p>
+          <strong>Notifications:</strong>
+          {{ preview.notification ? "ON" : "OFF" }}
+        </p>
+      </mat-card>
+    </mat-tab>
+  </mat-tab-group>
+</div>
